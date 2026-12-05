@@ -1,105 +1,636 @@
-<!doctype html>
-<html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="referrer" content="no-referrer">
-  <title>北陸三県の試験チェッカー</title>
-  <style>
-    :root{color-scheme:light dark;--bg:#f3f6f7;--surface:#fff;--text:#163039;--sub:#3c5961;--line:#c8d9dd;--accent:#11645d;--highlight:#e3f4ef}
-    @media(prefers-color-scheme:dark){:root{--bg:#111e23;--surface:#182a31;--text:#f0f8f7;--sub:#b5cdd0;--line:#49626a;--accent:#90e2cc;--highlight:#203d3e}}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 system-ui,sans-serif}
-    main{max-width:68rem;margin:auto;padding:2rem clamp(1rem,4vw,3rem)}
-    h1{margin:0;font-size:clamp(1.65rem,5vw,2.45rem);line-height:1.3}
-    p{margin:.5rem 0 1rem;color:var(--sub)}
-    .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:1.25rem 0}
-    button{font:inherit;padding:.42rem .9rem;min-height:44px;border:1px solid var(--line);border-radius:.45rem;background:var(--surface);color:var(--text);cursor:pointer}
-    button[aria-pressed="true"]{border-color:var(--accent);background:var(--highlight);color:var(--accent);font-weight:700}
-    label{margin-left:auto;display:flex;align-items:center;gap:.45rem;min-height:44px}
-    section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));gap:.9rem}
-    article{background:var(--surface);border:1px solid var(--line);border-radius:.6rem;padding:1rem}
-    article header{display:flex;gap:1rem;justify-content:space-between;color:var(--sub);font-size:.9rem}
-    h2{font-size:1.1rem;margin:.4rem 0 .65rem}
-    dl{margin:0 0 .5rem}
-    dl div{display:grid;grid-template-columns:5rem 1fr;gap:.5rem;padding:.15rem 0}
-    dt{color:var(--sub);font-size:.9rem}
-    dd{margin:0}
-    a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:650;text-underline-offset:.2em}
-    [hidden]{display:none!important}
-    @media(max-width:35rem){label{margin-left:0}}
-  </style>
-</head>
-<body>
-<main>
-  <h1>北陸三県の試験チェッカー</h1>
-  <p>福井・石川・富山の募集、申込締切、試験日<br>公式情報の確認日　2026年12月5日</p>
-  <p>締切時刻は日本時間です。郵送と電子申請の締切は公式募集要項をご確認ください。</p>
-  <div class="toolbar" id="filters" hidden>
-    <button type="button" data-filter="" aria-pressed="true">すべて</button>
-    <button type="button" data-filter="福井" aria-pressed="false">福井</button>
-    <button type="button" data-filter="石川" aria-pressed="false">石川</button>
-    <button type="button" data-filter="富山" aria-pressed="false">富山</button>
-    <label><input type="checkbox" id="closed">受付終了も表示</label>
-  </div>
-  <p id="count" aria-live="polite"></p>
-  <section aria-label="募集一覧">
-<article data-area="福井" data-deadline="2026-12-07" data-time="17:15"><header><span class="area">福井県</span><span class="status"></span></header><h2>福井県・事務補助（会計年度任用）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-07">2026年12月7日 17:15</time></dd></div><div><dt>試験日</dt><dd>2026年12月9日</dd></div></dl><a href="https://www.pref.fukui.lg.jp/doc/jinji/danseiikukyu/1201.html">公式募集要項</a></article>
-<article data-area="福井" data-deadline="2026-12-09" data-time="17:15"><header><span class="area">福井県</span><span class="status"></span></header><h2>福井県立病院・経営企画事務（会計年度任用）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-09">2026年12月9日 17:15</time></dd></div><div><dt>試験日</dt><dd>受付終了後に通知</dd></div></dl><a href="https://fph.pref.fukui.lg.jp/job-description/files/430c32f23467dfe4cb082bcce6c9eaed.pdf">公式募集要項</a></article>
-<article data-area="福井" data-deadline="2026-12-11" data-time="17:00"><header><span class="area">福井県</span><span class="status"></span></header><h2>福井市・ボランティアコーディネーター（会計年度任用）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-11">2026年12月11日 17:00</time></dd></div><div><dt>試験日</dt><dd>別途通知</dd></div></dl><a href="https://www.city.fukui.lg.jp/kurasi/mati/activity/p024346.html">公式募集要項</a></article>
-<article data-area="福井" data-deadline="2026-12-11" data-time="17:15"><header><span class="area">福井県</span><span class="status"></span></header><h2>福井県立病院・医師事務作業補助（会計年度任用）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-11">2026年12月11日 17:15</time></dd></div><div><dt>試験日</dt><dd>別途通知</dd></div></dl><a href="https://fph.pref.fukui.lg.jp/job-description/files/ffe1f54eea2c80848d754a19cb881fbc.pdf">公式募集要項</a></article>
-<article data-area="石川" data-deadline="2026-12-11" data-time="23:59"><header><span class="area">石川県</span><span class="status"></span></header><h2>輪島市・事務職B（正規）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-11">2026年12月11日</time></dd></div><div><dt>試験日</dt><dd>12/26（市役所）または12/23〜2027/1/15（テストセンター）</dd></div></dl><a href="https://www.city.wajima.ishikawa.jp/article/2026100100035/">公式募集要項</a></article>
-<article data-area="富山" data-deadline="2026-12-14" data-time="23:59"><header><span class="area">富山県</span><span class="status"></span></header><h2>上市町・建設課事務補助（会計年度任用）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-14">2026年12月14日</time></dd></div><div><dt>試験日</dt><dd>案内に記載なし</dd></div></dl><a href="https://www.town.kamiichi.toyama.jp/page/19895.html">公式募集要項</a></article>
-<article data-area="福井" data-deadline="2026-12-15" data-time="17:15"><header><span class="area">福井県</span><span class="status"></span></header><h2>美浜町・一般事務（正規）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-15">2026年12月15日 17:15</time></dd></div><div><dt>試験日</dt><dd>2026年12月26日</dd></div></dl><a href="https://www.town.fukui-mihama.lg.jp/soshiki/2/14427.html">公式募集要項</a></article>
-<article data-area="石川" data-deadline="2026-12-18" data-time="17:00"><header><span class="area">石川県</span><span class="status"></span></header><h2>能登町・行政事務B（正規）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-18">2026年12月18日 17:00</time></dd></div><div><dt>試験日</dt><dd>2027年1月16日</dd></div></dl><a href="https://www.town.noto.lg.jp/kakuka/1011/gyomu/16/2/5563.html">公式募集要項</a></article>
-<article data-area="富山" data-deadline="2026-12-18" data-time="17:15"><header><span class="area">富山県</span><span class="status"></span></header><h2>高岡市・技能労務職（正規）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-18">2026年12月18日 17:15</time></dd></div><div><dt>試験日</dt><dd>2027年1月10日</dd></div></dl><a href="https://www.city.takaoka.toyama.jp/soshiki/jinjika/2/3/1/2186.html">公式募集要項</a></article>
-<article data-area="富山" data-deadline="2026-12-21" data-time="23:59"><header><span class="area">富山県</span><span class="status"></span></header><h2>富山県・行政事務（臨時任用・産育休等代替）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-21">2026年12月21日</time></dd></div><div><dt>試験日</dt><dd>2027年1月6日</dd></div></dl><a href="https://www.pref.toyama.jp/1104/kensei/shokuin/saiyou/r06nendo/r7gyoseijimusanikudai.html">公式募集要項</a></article>
-<article data-area="富山" data-deadline="2026-12-22" data-time="23:59"><header><span class="area">富山県</span><span class="status"></span></header><h2>立山町・確定申告事務補助（会計年度任用）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-22">2026年12月22日</time></dd></div><div><dt>試験日</dt><dd>2027年1月上旬</dd></div></dl><a href="https://www.town.tateyama.toyama.jp/soshikikarasagasu/somuka/jinjigakari/2/1/12398.html">公式募集要項</a></article>
-<article data-area="石川" data-deadline="2026-12-24" data-time="17:15"><header><span class="area">石川県</span><span class="status"></span></header><h2>奥能登広域圏事務組合・消防吏員（正規）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-24">2026年12月24日 17:15</time></dd></div><div><dt>試験日</dt><dd>2027年1月16日</dd></div></dl><a href="https://www.okntkoik.jp/pdf/annai.pdf">公式募集要項</a></article>
-<article data-area="石川" data-deadline="2027-01-04" data-time="23:59"><header><span class="area">石川県</span><span class="status"></span></header><h2>かほく市・一般事務職A（正規）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2027-01-04">2027年1月4日 23:59</time></dd></div><div><dt>試験日</dt><dd>2027年1月17日</dd></div></dl><a href="https://www.city.kahoku.lg.jp/006/625/d012001.html">公式募集要項</a></article>
-<article data-area="石川" data-deadline="2027-01-04" data-time="23:59"><header><span class="area">石川県</span><span class="status"></span></header><h2>かほく市・消防職（正規）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2027-01-04">2027年1月4日 23:59</time></dd></div><div><dt>試験日</dt><dd>2027年1月17日</dd></div></dl><a href="https://www.city.kahoku.lg.jp/006/625/d012001.html">公式募集要項</a></article>
-<article data-area="富山" data-deadline="2027-01-05" data-time="23:59"><header><span class="area">富山県</span><span class="status"></span></header><h2>氷見市・土木 中級（正規）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2027-01-05">2027年1月5日</time></dd></div><div><dt>試験日</dt><dd>2027年1月24日</dd></div></dl><a href="https://www.city.himi.toyama.jp/gyosei/shisei/jinji/shokuinsaiyo/1/9623.html">公式募集要項</a></article>
-<article data-area="福井" data-deadline="2027-01-06" data-time="17:15"><header><span class="area">福井県</span><span class="status"></span></header><h2>若狭町・一般事務（正規）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2027-01-06">2027年1月6日 17:15</time></dd></div><div><dt>試験日</dt><dd>2027年1月16日</dd></div></dl><a href="https://www.town.fukui-wakasa.lg.jp/soshiki/somu/gyomuannai/9/1/2192.html">公式募集要項</a></article>
-<article data-area="富山" data-deadline="2027-01-25" data-time="23:59" data-opens="2026-12-22"><header><span class="area">富山県</span><span class="status"><span>受付開始 2026年12月22日</span></span></header><h2>富山県・行政事務（臨時任用・産育休等代替、次回）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2027-01-25">2027年1月25日</time></dd></div><div><dt>試験日</dt><dd>2027年2月5日</dd></div></dl><a href="https://www.pref.toyama.jp/documents/47105/bosyuyoko.pdf">公式募集要項</a></article>
-  </section>
-</main>
-<script>
-  const filters = document.getElementById('filters');
-  const history = document.getElementById('closed');
-  const cards = Array.from(document.querySelectorAll('article'));
-  const japan = new Intl.DateTimeFormat('sv-SE', {
-    timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-  });
-  let area = '';
-  function update() {
-    const [today, now] = japan.format(new Date()).split(' ');
-    let count = 0;
-    for (const card of cards) {
-      const {deadline, time, opens} = card.dataset;
-      const ended = deadline < today || (deadline === today && time < now);
-      const upcoming = opens && opens > today;
-      card.hidden = (area && area !== card.dataset.area) || (ended && !history.checked);
-      const message = ended ? '受付終了' : (upcoming ? '受付開始 ' + opens.replaceAll('-', '/') : '受付中');
-      card.querySelector('.status').textContent = message;
-      if (!card.hidden) count++;
-    }
-    document.getElementById('count').textContent = count ? count + '件' : '該当する募集はありません';
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow,noarchive"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>試験チェッカー｜公務員試験 日程・締切</title>
+<style>
+  :root {
+    --paper: #eef1f2;
+    --paper-raised: #ffffff;
+    --ink: #171c28;
+    --ink-soft: #4b5464;
+    --ink-faint: #6d7684;
+    --line: #ccd2d6;
+    --line-soft: #dde2e5;
+    --accent: #b23a2e;
+    --accent-ink: #fff6f4;
+    --focus: #2f6fb2;
+    --good: #3f7a4f;
+    --warn: #a8681f;
+
+    --cat-fukui: var(--accent);
+    --cat-national: #2f4a73;
+    --cat-neighbor: #6a4c8f;
+    --cat-available: #0f766e;
+
+    --font-display: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", serif;
+    --font-body: "Yu Gothic Medium", "Yu Gothic", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    --font-mono: "SFMono-Regular", Consolas, "Yu Gothic", "Hiragino Kaku Gothic ProN", monospace;
   }
-  filters.addEventListener('click', event => {
-    const button = event.target.closest('button[data-filter]');
-    if (!button) return;
-    area = button.dataset.filter;
-    for (const item of filters.querySelectorAll('button')) {
-      item.setAttribute('aria-pressed', String(item === button));
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #14181f;
+      --paper-raised: #1c222b;
+      --ink: #e7e9ec;
+      --ink-soft: #aeb5c0;
+      --ink-faint: #8891a0;
+      --line: #333c48;
+      --line-soft: #262d37;
+      --accent: #e2685a;
+      --accent-ink: #1a100e;
+      --focus: #7cb0e8;
+      --good: #6fbb82;
+      --warn: #d9a24f;
+      --cat-national: #7f9dd4;
+      --cat-neighbor: #b79ce0;
+      --cat-available: #5eead4;
     }
-    update();
+  }
+  :root[data-theme="dark"] {
+    --paper: #14181f;
+    --paper-raised: #1c222b;
+    --ink: #e7e9ec;
+    --ink-soft: #aeb5c0;
+    --ink-faint: #8891a0;
+    --line: #333c48;
+    --line-soft: #262d37;
+    --accent: #e2685a;
+    --accent-ink: #1a100e;
+    --focus: #7cb0e8;
+    --good: #6fbb82;
+    --warn: #d9a24f;
+    --cat-national: #7f9dd4;
+    --cat-neighbor: #b79ce0;
+    --cat-available: #5eead4;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    font-size: 15.5px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+  .topbar { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .topbar h1 { font-family: var(--font-display); font-weight: 500; font-size: 1.1rem; margin: 0 0 3px; }
+  .topbar p { margin: 0; font-size: 0.8rem; color: var(--ink-faint); }
+  .topbar .elig-legend { margin-top: 6px; font-size: 0.76rem; color: var(--ink-faint); }
+
+  nav.tabs { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .tabs-row { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; padding: 0 20px; }
+  .tab {
+    flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 12px 14px;
+    font: inherit; font-size: 0.85rem; color: var(--ink-soft); background: none; border: none;
+    border-bottom: 2px solid transparent; white-space: nowrap; cursor: pointer;
+  }
+  .tab .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--tab-color, var(--ink-faint)); flex: none; }
+  .tab.active { color: var(--ink); border-bottom-color: var(--tab-color, var(--accent)); font-weight: 600; }
+
+  .panel { padding: 20px 0 44px; }
+
+  .group-title {
+    font-family: var(--font-display); font-size: 1.05rem; font-weight: 500;
+    color: var(--group-color, var(--ink)); border-left: 3px solid var(--group-color, var(--line));
+    padding-left: 10px; margin: 26px 0 8px;
+  }
+  .group:first-child .group-title { margin-top: 4px; }
+
+  .row {
+    display: flex; align-items: center; gap: 12px; padding: 12px 8px;
+    border-bottom: 1px solid var(--line-soft); border-radius: 4px;
+    text-decoration: none; color: inherit; cursor: pointer;
+  }
+  .row:hover { background: color-mix(in srgb, var(--group-color, var(--accent)) 7%, transparent); }
+  .row:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .row-bar { width: 3px; align-self: stretch; background: var(--group-color, var(--line)); border-radius: 2px; flex: none; }
+  .row-main { flex: 1; min-width: 0; }
+  .row-title { font-size: 0.93rem; font-weight: 700; margin: 0 0 3px; line-height: 1.4; }
+  .row-note { margin: 0; font-size: 0.8rem; color: var(--ink-soft); }
+  .row-recruit { margin: 2px 0 0; font-size: 0.74rem; color: var(--ink-faint); }
+  .row-recruit s { text-decoration: line-through; opacity: .6; }
+  .row-org { font-size: 0.71rem; color: var(--ink-faint); }
+  .row-ineligible { opacity: .5; }
+  .row-ineligible:hover { opacity: .75; }
+  .row-ineligible .row-title { text-decoration: line-through; text-decoration-color: var(--ink-faint); }
+
+  /* 「申し込み済み」タブ：行をタップすると準備物が開閉する */
+  .row-wrap { border-bottom: 1px solid var(--line-soft); }
+  .row-wrap .row { border-bottom: none; width: 100%; font: inherit; color: inherit; background: none; border: none; text-align: left; }
+  .row-chevron { flex: none; width: 14px; font-size: 0.7rem; color: var(--ink-faint); transition: transform .18s ease; }
+  .row-wrap.open .row-chevron { transform: rotate(90deg); }
+  .row-wrap.open { background: color-mix(in srgb, var(--group-color, var(--accent)) 5%, transparent); border-radius: 4px; }
+  .prep-panel { padding: 2px 14px 16px 23px; }
+  .prep-block { margin: 0 0 13px; }
+  .prep-block:last-of-type { margin-bottom: 0; }
+  .prep-h { font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; margin: 0 0 5px; color: var(--group-color, var(--ink)); }
+  .prep-list { margin: 0; padding-left: 1.15em; font-size: 0.82rem; color: var(--ink-soft); display: flex; flex-direction: column; gap: 4px; }
+  .prep-list li.todo { color: var(--accent); font-weight: 700; }
+  .prep-list li.todo::marker { content: '▲ '; }
+  .prep-src { margin: 12px 0 0; font-size: 0.78rem; }
+  .prep-src a { color: var(--focus); text-decoration: none; }
+  .prep-src a:hover { text-decoration: underline; }
+  .prep-empty { margin: 0; font-size: 0.82rem; color: var(--ink-faint); }
+
+  .stage-chip { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 4px; font-size: 0.72rem; font-weight: 700; vertical-align: 1px; white-space: nowrap; border: 1px solid transparent; }
+  .stage-chip.done { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
+  .stage-chip.confirmed { background: color-mix(in srgb, var(--focus) 16%, transparent); color: var(--focus); border-color: color-mix(in srgb, var(--focus) 45%, transparent); }
+  .stage-chip.hold { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+  .prep-status { margin: 0 0 12px; padding: 8px 11px; font-size: 0.82rem; border-radius: 4px; border-left: 3px solid var(--ink-faint); background: var(--paper-raised); color: var(--ink-soft); }
+  .prep-status.done { border-left-color: var(--good); }
+  .prep-status.confirmed { border-left-color: var(--focus); }
+  .prep-status.hold { border-left-color: var(--accent); }
+  .ticket-chip { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 4px; font-size: 0.72rem; font-weight: 700; vertical-align: 1px; white-space: nowrap; }
+  .ticket-chip.printed { background: color-mix(in srgb, var(--focus) 14%, transparent); color: var(--focus); }
+  .ticket-chip.pending { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+  .badge {
+    flex: none; font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+    font-size: 0.72rem; font-weight: 600; padding: 5px 9px; border-radius: 999px;
+    white-space: nowrap; text-align: center; min-width: 88px;
+  }
+  .badge.urgent { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+  .badge.open { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
+  .badge.closed { background: var(--line-soft); color: var(--ink-faint); }
+  .badge.unknown { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
+  .badge.rolling, .badge.scheduled { background: color-mix(in srgb, var(--focus) 16%, transparent); color: var(--focus); }
+  .badge.ineligible { background: var(--line-soft); color: var(--ink-faint); font-weight: 700; }
+  .badge.applied { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good); font-weight: 700; }
+
+  @media (max-width: 600px) {
+    .row { flex-wrap: wrap; gap: 6px 8px; }
+    .row-main { flex-basis: calc(100% - 16px); }
+    .badge { margin-left: 11px; min-width: 0; }
+  }
+
+  .panel-note {
+    margin: 0 0 4px; padding: 10px 12px; font-size: 0.8rem; color: var(--ink-soft);
+    background: var(--paper-raised); border: 1px solid var(--line-soft); border-radius: 4px;
+  }
+
+  .links-block {
+    margin-top: 30px; padding: 14px 16px; background: var(--paper-raised);
+    border: 1px solid var(--line-soft); border-radius: 4px;
+  }
+  .links-block h3 { font-family: var(--font-display); font-weight: 500; font-size: 0.98rem; margin: 0 0 8px; }
+  .links-block ul { margin: 0; padding-left: 1.2em; font-size: 0.85rem; color: var(--ink-soft); display: flex; flex-direction: column; gap: 5px; }
+  .links-block a { color: var(--focus); text-decoration: none; }
+  .links-block a:hover { text-decoration: underline; }
+
+  .real-map-wrap { background: var(--paper-raised); border: 1px solid var(--line-soft); border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+  .real-map-wrap img { display: block; width: 100%; height: auto; border-radius: 4px; }
+  .real-map-caption { margin: 8px 0 0; font-size: 0.72rem; color: var(--ink-faint); text-align: right; }
+  .map-section-label { font-family: var(--font-display); font-size: 0.9rem; font-weight: 500; color: var(--ink-soft); margin: 22px 0 8px; }
+  .map-legend { display: flex; flex-wrap: wrap; gap: 7px 16px; font-size: 0.8rem; color: var(--ink-soft); margin: 4px 0 14px; }
+  .map-legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .map-legend .sw.city { background: var(--paper-raised); border: 1.6px solid var(--ink-faint); }
+  .map-legend .sw.town { background: var(--paper-raised); border: 1.6px dashed var(--ink-faint); }
+  .map-legend .sw.status-urgent { background: color-mix(in srgb, var(--accent) 30%, var(--paper-raised)); border: 1.4px solid var(--accent); }
+  .map-legend .sw.status-open { background: color-mix(in srgb, var(--good) 30%, var(--paper-raised)); border: 1.4px solid var(--good); }
+  .map-legend .sw.status-rolling { background: color-mix(in srgb, var(--focus) 30%, var(--paper-raised)); border: 1.4px solid var(--focus); }
+  .map-legend .sw.status-unknown { background: color-mix(in srgb, var(--warn) 30%, var(--paper-raised)); border: 1.4px solid var(--warn); }
+  .map-legend .sw.status-closed { background: var(--line-soft); border: 1.4px solid var(--ink-faint); }
+  .map-wrap { background: var(--paper-raised); border: 1px solid var(--line-soft); border-radius: 8px; padding: 16px; }
+  .map-svg { width: 100%; height: auto; display: block; }
+  .map-cell rect { stroke-width: 1.4; cursor: pointer; transition: filter .15s; }
+  .map-cell:hover rect, .map-cell:focus-visible rect { filter: brightness(1.1); }
+  .map-cell:focus-visible { outline: none; }
+  .map-cell:focus-visible rect { stroke-width: 2.6; }
+  .map-cell.town rect { stroke-dasharray: 5 3; }
+  .map-cell.capital rect { stroke-width: 2.6; }
+  .map-cell.status-urgent rect { fill: color-mix(in srgb, var(--accent) 18%, var(--paper-raised)); stroke: var(--accent); }
+  .map-cell.status-open rect { fill: color-mix(in srgb, var(--good) 18%, var(--paper-raised)); stroke: var(--good); }
+  .map-cell.status-rolling rect { fill: color-mix(in srgb, var(--focus) 18%, var(--paper-raised)); stroke: var(--focus); }
+  .map-cell.status-unknown rect { fill: color-mix(in srgb, var(--warn) 18%, var(--paper-raised)); stroke: var(--warn); }
+  .map-cell.status-closed rect { fill: var(--line-soft); stroke: var(--ink-faint); }
+  .map-cell text { font-size: 15px; fill: var(--ink); font-weight: 600; pointer-events: none; }
+  .map-cell .cell-sub { font-size: 10px; fill: var(--ink-faint); font-weight: 400; }
+  .map-connector { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 4 4; }
+  .map-divider-label { font-size: 12px; fill: var(--ink-faint); }
+
+  footer { padding: 28px 0 48px; margin-top: 10px; border-top: 1px solid var(--line-soft); font-size: 0.78rem; color: var(--ink-faint); }
+  footer p { max-width: 65ch; margin: 0 0 6px; }
+</style>
+
+<div class="topbar wrap">
+  <h1>試験チェッカー</h1><p style="font-weight:600">北陸三県の募集　2026年12月5日確認</p>
+  <p>福井・石川・富山の公務員試験の日程・締切を確認できます。</p>
+</div>
+
+<nav class="tabs" aria-label="分野ナビゲーション">
+  <div class="tabs-row" id="tabsRow"></div>
+</nav>
+
+<div class="wrap">
+  <div id="panelsRoot"></div>
+
+  <footer>
+    <p>応募条件・締切時刻・提出方法は、各募集を押して公式案内をご確認ください。</p>
+    <p>「地図」タブは福井県の市町の位置関係を示した模式図です。</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  function eligibilityFor() { return null; }
+
+  // item.recruit = { now: '今年度予定人数(HTML可)', prev: '前年度実績人数(HTML可)' } の形式。両方とも不明な項目は省略。
+  // 値の中に <s>...</s> があれば、自分（専門技能なし）が受けられない職種区分・古い合計値として取り消し線表示する。
+  function recruitHtmlFor(item) {
+    var r = item.recruit;
+    if (!r) return null;
+    var parts = [];
+    if (r.now) parts.push('今年度予定 ' + r.now);
+    if (r.prev) parts.push('前年度実績 ' + r.prev);
+    if (!parts.length) return null;
+    return '採用人数：' + parts.join('／');
+  }
+  function stripTags(html) { return String(html).replace(/<[^>]+>/g, ''); }
+
+  var GROUPS = [{"id": "fukui", "label": "福井県内", "color": "--cat-fukui", "sections": [{"title": "県庁・県警", "items": [{"title": "福井県・事務補助（会計年度任用）", "org": "福井県", "deadline": "2026-12-07", "cutoff": "17:15", "opens": null, "note": "申込締切 2026年12月7日 17:15。 試験日 2026年12月9日。", "source": {"url": "https://www.pref.fukui.lg.jp/doc/jinji/danseiikukyu/1201.html"}}]}, {"title": "会計年度任用職員", "items": [{"title": "福井県立病院・経営企画事務（会計年度任用）", "org": "福井県立病院", "deadline": "2026-12-09", "cutoff": "17:15", "opens": null, "note": "申込締切 2026年12月9日 17:15。 試験日 受付終了後に通知。", "source": {"url": "https://fph.pref.fukui.lg.jp/job-description/files/430c32f23467dfe4cb082bcce6c9eaed.pdf"}}, {"title": "福井県立病院・医師事務作業補助（会計年度任用）", "org": "福井県立病院", "deadline": "2026-12-11", "cutoff": "17:15", "opens": null, "note": "申込締切 2026年12月11日 17:15。 試験日 別途通知。", "source": {"url": "https://fph.pref.fukui.lg.jp/job-description/files/ffe1f54eea2c80848d754a19cb881fbc.pdf"}}, {"title": "福井市・ボランティアコーディネーター（会計年度任用）", "org": "福井市", "deadline": "2026-12-11", "cutoff": "17:00", "opens": null, "note": "申込締切 2026年12月11日 17:00。 試験日 別途通知。", "source": {"url": "https://www.city.fukui.lg.jp/kurasi/mati/activity/p024346.html"}}]}, {"title": "町（8町）", "items": [{"title": "美浜町・一般事務（正規）", "org": "美浜町", "deadline": "2026-12-15", "cutoff": "17:15", "opens": null, "note": "申込締切 2026年12月15日 17:15。 試験日 2026年12月26日。", "source": {"url": "https://www.town.fukui-mihama.lg.jp/soshiki/2/14427.html"}}, {"title": "若狭町・一般事務（正規）", "org": "若狭町", "deadline": "2027-01-06", "cutoff": "17:15", "opens": null, "note": "申込締切 2027年1月6日 17:15。 試験日 2027年1月16日。", "source": {"url": "https://www.town.fukui-wakasa.lg.jp/soshiki/somu/gyomuannai/9/1/2192.html"}}]}]}, {"id": "hokuriku", "label": "石川・富山", "color": "--cat-neighbor", "sections": [{"title": "石川県の募集", "items": [{"title": "輪島市・事務職B（正規）", "org": "輪島市", "deadline": "2026-12-11", "cutoff": "", "opens": null, "note": "申込締切 2026年12月11日。 試験日 12/26（市役所）または12/23〜2027/1/15（テストセンター）。", "source": {"url": "https://www.city.wajima.ishikawa.jp/article/2026100100035/"}}, {"title": "能登町・行政事務B（正規）", "org": "能登町", "deadline": "2026-12-18", "cutoff": "17:00", "opens": null, "note": "申込締切 2026年12月18日 17:00。 試験日 2027年1月16日。", "source": {"url": "https://www.town.noto.lg.jp/kakuka/1011/gyomu/16/2/5563.html"}}, {"title": "かほく市・一般事務職A（正規）", "org": "かほく市", "deadline": "2027-01-04", "cutoff": "23:59", "opens": null, "note": "申込締切 2027年1月4日 23:59。 試験日 2027年1月17日。", "source": {"url": "https://www.city.kahoku.lg.jp/006/625/d012001.html"}}, {"title": "奥能登広域圏事務組合・消防吏員（正規）", "org": "奥能登広域圏事務組合", "deadline": "2026-12-24", "cutoff": "17:15", "opens": null, "note": "申込締切 2026年12月24日 17:15。 試験日 2027年1月16日。", "source": {"url": "https://www.okntkoik.jp/pdf/annai.pdf"}}, {"title": "かほく市・消防職（正規）", "org": "かほく市", "deadline": "2027-01-04", "cutoff": "23:59", "opens": null, "note": "申込締切 2027年1月4日 23:59。 試験日 2027年1月17日。", "source": {"url": "https://www.city.kahoku.lg.jp/006/625/d012001.html"}}]}, {"title": "富山県の募集", "items": [{"title": "上市町・建設課事務補助（会計年度任用）", "org": "上市町", "deadline": "2026-12-14", "cutoff": "", "opens": null, "note": "申込締切 2026年12月14日。 試験日 案内に記載なし。", "source": {"url": "https://www.town.kamiichi.toyama.jp/page/19895.html"}}, {"title": "高岡市・技能労務職（正規）", "org": "高岡市", "deadline": "2026-12-18", "cutoff": "17:15", "opens": null, "note": "申込締切 2026年12月18日 17:15。 試験日 2027年1月10日。", "source": {"url": "https://www.city.takaoka.toyama.jp/soshiki/jinjika/2/3/1/2186.html"}}, {"title": "富山県・行政事務（臨時任用・産育休等代替）", "org": "富山県", "deadline": "2026-12-21", "cutoff": "", "opens": null, "note": "申込締切 2026年12月21日。 試験日 2027年1月6日。", "source": {"url": "https://www.pref.toyama.jp/1104/kensei/shokuin/saiyou/r06nendo/r7gyoseijimusanikudai.html"}}, {"title": "立山町・確定申告事務補助（会計年度任用）", "org": "立山町", "deadline": "2026-12-22", "cutoff": "", "opens": null, "note": "申込締切 2026年12月22日。 試験日 2027年1月上旬。", "source": {"url": "https://www.town.tateyama.toyama.jp/soshikikarasagasu/somuka/jinjigakari/2/1/12398.html"}}, {"title": "氷見市・土木 中級（正規）", "org": "氷見市", "deadline": "2027-01-05", "cutoff": "", "opens": null, "note": "申込締切 2027年1月5日。 試験日 2027年1月24日。", "source": {"url": "https://www.city.himi.toyama.jp/gyosei/shisei/jinji/shokuinsaiyo/1/9623.html"}}, {"title": "富山県・行政事務（臨時任用・産育休等代替、次回）", "org": "富山県", "deadline": "2027-01-25", "cutoff": "", "opens": "2026-12-22", "note": "受付開始 2026年12月22日。 申込締切 2027年1月25日。 試験日 2027年2月5日。", "source": {"url": "https://www.pref.toyama.jp/documents/47105/bosyuyoko.pdf"}}]}]}, {"id": "map", "label": "地図", "color": "--good", "sections": [], "note": "福井県内の模式図。市町を押すと福井県内タブの募集に移ります。"}];
+  function conflictFor() { return null; }
+
+  // 「申込可能」タブ：全タブを横断し、①未申込み、②受験資格あり、③日程重複なし、④締切前（または通年募集）の項目だけを
+  // 元グループ（福井県内／全国共通／隣接県）ごとのセクションにまとめて表示する。「要確認（締切不明）」は除外。
+  var availableSections = [];
+  GROUPS.forEach(function (g) {
+    if (g.id === 'map') return;
+    var picked = [];
+    g.sections.forEach(function (sec) {
+      sec.items.forEach(function (item) {
+        if (item.applied) return;
+        var elig = eligibilityFor(item);
+        if (elig && elig.blocked) return;
+        if (conflictFor(item)) return;
+        var b = badgeFor(item);
+        if (b.cls === 'closed' || b.cls === 'unknown' || b.cls === 'scheduled') return;
+        picked.push(item);
+      });
+    });
+    if (picked.length) availableSections.push({ title: g.label, color: g.color, items: picked });
   });
-  history.addEventListener('change', update);
-  filters.hidden = false;
-  update();
-  setInterval(update, 60000);
+  GROUPS.unshift({
+    id: 'available', label: '受付中', color: '--cat-available',
+    sections: availableSections
+  });
+
+  // ── 「地図」タブ用：福井県 市町村 模式図の座標データ ────────────────
+  // x, y, w, h は模式図上のレイアウト座標。実際の面積・形状とは対応しない。
+  var MAP_CELLS = [
+    { name: '坂井市',   type: 'city', x: 20,  y: 20,  w: 210, h: 80 },
+    { name: 'あわら市', type: 'city', x: 252, y: 20,  w: 100, h: 80 },
+    { name: '越前町',   type: 'town', x: 20,  y: 110, w: 100, h: 80 },
+    { name: '福井市',   type: 'city', x: 136, y: 110, w: 210, h: 80, capital: true },
+    { name: '永平寺町', type: 'town', x: 368, y: 110, w: 100, h: 80 },
+    { name: '鯖江市',   type: 'city', x: 136, y: 200, w: 100, h: 80 },
+    { name: '勝山市',   type: 'city', x: 368, y: 200, w: 100, h: 80 },
+    { name: '越前市',   type: 'city', x: 136, y: 290, w: 100, h: 80 },
+    { name: '池田町',   type: 'town', x: 252, y: 290, w: 100, h: 80 },
+    { name: '大野市',   type: 'city', x: 368, y: 290, w: 210, h: 80 },
+    { name: '南越前町', type: 'town', x: 136, y: 380, w: 210, h: 80 },
+    { name: '敦賀市',   type: 'city', x: 368, y: 520, w: 100, h: 80 },
+    { name: '高浜町',   type: 'town', x: 20,  y: 610, w: 100, h: 80 },
+    { name: 'おおい町', type: 'town', x: 136, y: 610, w: 100, h: 80 },
+    { name: '小浜市',   type: 'city', x: 252, y: 610, w: 100, h: 80 },
+    { name: '若狭町',   type: 'town', x: 368, y: 610, w: 100, h: 80 },
+    { name: '美浜町',   type: 'town', x: 484, y: 610, w: 100, h: 80 }
+  ];
+
+  // badgeFor() が返す cls と同じ語彙を使い、地図の色をバッジ（あと◯日 等）と揃える
+  var MAP_STATUS_LABEL = { urgent: '締切間近', open: '受付中', closed: '受付終了', unknown: '要確認', rolling: '通年募集' };
+
+  function buildMapPanel(panel) {
+    
+
+    var sectionLabel = document.createElement('p');
+    sectionLabel.className = 'map-section-label';
+    sectionLabel.textContent = '配置模式図（クリックで一覧にジャンプ）';
+    panel.appendChild(sectionLabel);
+
+    var legend = document.createElement('div');
+    legend.className = 'map-legend';
+    legend.innerHTML =
+      '<span><i class="sw city"></i>市（実線・9）</span><span><i class="sw town"></i>町（破線・8）</span>' +
+      '<span><i class="sw status-urgent"></i>締切7日以内</span>' +
+      '<span><i class="sw status-open"></i>受付中</span>' +
+      '<span><i class="sw status-rolling"></i>通年募集</span>' +
+      '<span><i class="sw status-unknown"></i>要確認</span>' +
+      '<span><i class="sw status-closed"></i>受付終了・対象外</span>';
+    panel.appendChild(legend);
+
+    var wrap = document.createElement('div');
+    wrap.className = 'map-wrap';
+    var svgNS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 620 720');
+    svg.setAttribute('class', 'map-svg');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', '福井県 市町村 模式図');
+
+    // 嶺北（南越前町）と嶺南（敦賀市）をつなぐ接続線
+    var connector = document.createElementNS(svgNS, 'path');
+    connector.setAttribute('d', 'M241,460 C241,485 418,495 418,520');
+    connector.setAttribute('class', 'map-connector');
+    svg.appendChild(connector);
+
+    var divider = document.createElementNS(svgNS, 'text');
+    divider.setAttribute('x', 310);
+    divider.setAttribute('y', 495);
+    divider.setAttribute('text-anchor', 'middle');
+    divider.setAttribute('class', 'map-divider-label');
+    divider.textContent = '── 嶺北 ／ 嶺南 ──';
+    svg.appendChild(divider);
+
+    function cellStatusClass(name) {
+      var rows = document.querySelectorAll('#fukui .row');
+      var order = ['urgent', 'unknown', 'rolling', 'open', 'scheduled', 'closed', 'ineligible'];
+      var best = null;
+      rows.forEach(function (r) {
+        if (!r.dataset.org || r.dataset.org.indexOf(name) === -1) return;
+        var badgeEl = r.querySelector('.badge');
+        if (!badgeEl) return;
+        var cls = badgeEl.className.replace(/^badge\s*/, '').trim();
+        if (best === null || order.indexOf(cls) < order.indexOf(best)) best = cls;
+      });
+      if (best === null) return 'closed';
+      return best === 'ineligible' ? 'closed' : best;
+    }
+
+    MAP_CELLS.forEach(function (c) {
+      var g = document.createElementNS(svgNS, 'g');
+      var st = cellStatusClass(c.name);
+      g.setAttribute('class', 'map-cell ' + c.type + (c.capital ? ' capital' : '') + ' status-' + st);
+      g.tabIndex = 0;
+      g.setAttribute('role', 'button');
+      g.setAttribute('aria-label', c.name + '（' + (c.type === 'city' ? '市' : '町') + '・' + (MAP_STATUS_LABEL[st] || st) + '）福井県内タブの該当項目にジャンプ');
+
+      var rect = document.createElementNS(svgNS, 'rect');
+      rect.setAttribute('x', c.x);
+      rect.setAttribute('y', c.y);
+      rect.setAttribute('width', c.w);
+      rect.setAttribute('height', c.h);
+      rect.setAttribute('rx', 10);
+      g.appendChild(rect);
+
+      var text = document.createElementNS(svgNS, 'text');
+      text.setAttribute('x', c.x + c.w / 2);
+      text.setAttribute('y', c.capital ? c.y + c.h / 2 - 4 : c.y + c.h / 2 + 5);
+      text.setAttribute('text-anchor', 'middle');
+      text.textContent = c.name;
+      g.appendChild(text);
+
+      if (c.capital) {
+        var sub = document.createElementNS(svgNS, 'text');
+        sub.setAttribute('class', 'cell-sub');
+        sub.setAttribute('x', c.x + c.w / 2);
+        sub.setAttribute('y', c.y + c.h / 2 + 14);
+        sub.setAttribute('text-anchor', 'middle');
+        sub.textContent = '県庁所在地';
+        g.appendChild(sub);
+      }
+
+      function jump() {
+        activateTab('fukui');
+        requestAnimationFrame(function () {
+          var rows = document.querySelectorAll('#fukui .row');
+          var matched = [];
+          rows.forEach(function (r) {
+            if (r.dataset.org && r.dataset.org.indexOf(c.name) !== -1) matched.push(r);
+          });
+          if (matched.length) {
+            matched[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            matched.forEach(function (r) {
+              r.classList.add('row-flash');
+              setTimeout(function () { r.classList.remove('row-flash'); }, 1600);
+            });
+          }
+        });
+      }
+      g.addEventListener('click', jump);
+      g.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(); }
+      });
+      svg.appendChild(g);
+    });
+
+    wrap.appendChild(svg);
+    panel.appendChild(wrap);
+  }
+
+  function dayDiff(deadline) {
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var d = new Date(deadline + 'T00:00:00');
+    return Math.round((d - today) / 86400000);
+  }
+
+  function badgeFor(item) {
+    if (item.opens && dayDiff(item.opens) > 0) {
+      return { cls: 'scheduled', text: item.opens.slice(5).replace('-', '/') + '受付開始' };
+    }
+    if (!item.deadline) {
+      return /通年募集/.test(item.note) ? { cls: 'rolling', text: '通年募集' } : { cls: 'unknown', text: '要確認' };
+    }
+    var diff = dayDiff(item.deadline);
+    var md = item.deadline.slice(5).replace('-', '/');
+    if (item.cutoff && Date.now() >= Date.parse(item.deadline + 'T' + item.cutoff + ':00+09:00')) {
+      return { cls: 'closed', text: '受付終了' };
+    }
+    if (diff < 0) return { cls: 'closed', text: '受付終了' };
+    if (diff === 0) return { cls: 'urgent', text: '本日締切' };
+    if (diff <= 7) return { cls: 'urgent', text: 'あと' + diff + '日（' + md + '〆切）' };
+    return { cls: 'open', text: 'あと' + diff + '日（' + md + '〆切）' };
+  }
+
+  // item.prep = [{ h: '見出し', list: ['項目', { t: '早めに動くべき項目', todo: true }] }, ...]
+  // 「申し込み済み」タブでのみ、行の下に開閉式で表示する。
+  var prepSeq = 0;
+  function prepHtmlFor(item) {
+    var out = '';
+    var doneStage = !!(item.stage && item.stage.cls === 'done');
+    if (item.stage && item.stage.detail) {
+      out += '<p class="prep-status ' + esc(item.stage.cls) + '">' + esc(item.stage.detail) + '</p>';
+    }
+    if (item.prep && item.prep.length) {
+      item.prep.forEach(function (blk) {
+        out += '<div class="prep-block"><p class="prep-h">' + esc(blk.h) + '</p><ul class="prep-list">';
+        blk.list.forEach(function (li) {
+          var isObj = li && typeof li === 'object';
+          var text = isObj ? li.t : li;
+          out += '<li' + (isObj && li.todo && !doneStage ? ' class="todo"' : '') + '>' + esc(text) + '</li>';
+        });
+        out += '</ul></div>';
+      });
+    } else {
+      out += '<p class="prep-empty">この試験の持ち物・提出書類はまだ確認できていません。</p>';
+    }
+    out += '<p class="prep-src"><a href="' + esc(item.source.url) + '" target="_blank" rel="noopener">'
+        + esc(item.source.label) + ' を開く</a></p>';
+    return out;
+  }
+
+  
+
+  var tabsRow = document.getElementById('tabsRow');
+  tabsRow.setAttribute('role', 'tablist');
+  GROUPS.forEach(function (g, i) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'tabbtn-' + g.id;
+    btn.className = 'tab';
+    btn.dataset.target = g.id;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-controls', g.id);
+    btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    btn.tabIndex = i === 0 ? 0 : -1;
+    btn.style.setProperty('--tab-color', 'var(' + g.color + ')');
+    btn.innerHTML = '<span class="dot"></span>' + esc(g.label);
+    tabsRow.appendChild(btn);
+  });
+
+  var root = document.getElementById('panelsRoot');
+  GROUPS.forEach(function (g) {
+    var panel = document.createElement('section');
+    panel.className = 'panel';
+    panel.id = g.id;
+    panel.style.setProperty('--group-color', 'var(' + g.color + ')');
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', 'tabbtn-' + g.id);
+    panel.tabIndex = 0;
+
+    if (g.note) {
+      var pn = document.createElement('p');
+      pn.className = 'panel-note';
+      pn.textContent = g.note;
+      panel.appendChild(pn);
+    }
+
+    g.sections.forEach(function (sec) {
+      var group = document.createElement('div');
+      group.className = 'group';
+      var h = document.createElement('h2');
+      h.className = 'group-title';
+      h.textContent = sec.title;
+      group.appendChild(h);
+
+      sec.items.forEach(function (item) {
+        var elig = eligibilityFor(item);
+        var conflict = conflictFor(item);
+        var blocked = !!(elig && elig.blocked) || !!conflict;
+        var b = item.applied ? { cls: 'applied', text: '✓ 申込み済み' } :
+                (elig && elig.pending) ? { cls: 'unknown', text: '応募条件を確認' } :
+                (elig && elig.blocked) ? { cls: 'ineligible', text: '受験資格なし' } :
+                conflict ? { cls: 'ineligible', text: '受験不可（日程重複）' } :
+                badgeFor(item);
+        var reasonText = (elig && elig.reason) ? elig.reason : (conflict ? conflict.reason : '');
+        var noteText = item.note + (reasonText ? '　※' + reasonText : '');
+        var recruitHtml = recruitHtmlFor(item);
+        var rowInner =
+          '<span class="row-bar" aria-hidden="true"></span>' +
+          '<span class="row-main">' +
+          '<p class="row-title">' + esc(item.title) + (item.stage ? ' <span class="stage-chip ' + esc(item.stage.cls) + '">' + esc(item.stage.text) + '</span>' : '') + (item.ticket ? ' <span class="ticket-chip ' + esc(item.ticket.cls) + '">' + esc(item.ticket.text) + '</span>' : '') + '</p>' +
+          '<p class="row-note"><span class="row-org">' + esc(item.org) + '</span> — ' + esc(noteText) + '</p>' +
+          (recruitHtml ? '<p class="row-recruit">' + recruitHtml + '</p>' : '') +
+          '</span>' +
+          '<span class="badge ' + b.cls + '">' + esc(b.text) + '</span>';
+        var ariaLabel = item.title + (item.stage ? '（' + item.stage.text + '）' : '') + (item.ticket ? '（受験票：' + item.ticket.text + '）' : '') + '。' + noteText + '（' + b.text + '）' + (recruitHtml ? '　' + stripTags(recruitHtml) : '');
+
+        if (g.id === 'applied') {
+          // 行そのものをボタンにして、下に準備物パネルを開閉させる
+          var wrap = document.createElement('div');
+          wrap.className = 'row-wrap';
+          var panelId = 'prep-' + (++prepSeq);
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'row' + (blocked ? ' row-ineligible' : '');
+          btn.dataset.org = item.org;
+          btn.setAttribute('aria-expanded', 'false');
+          btn.setAttribute('aria-controls', panelId);
+          btn.setAttribute('aria-label', ariaLabel + '　準備するものを開く');
+          btn.innerHTML = rowInner + '<span class="row-chevron" aria-hidden="true">\u25B6</span>';
+          var det = document.createElement('div');
+          det.className = 'prep-panel';
+          det.id = panelId;
+          det.hidden = true;
+          det.innerHTML = prepHtmlFor(item);
+          btn.addEventListener('click', function () {
+            var opening = det.hidden;
+            det.hidden = !opening;
+            wrap.classList.toggle('open', opening);
+            btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+            btn.setAttribute('aria-label', ariaLabel + (opening ? '　準備するものを閉じる' : '　準備するものを開く'));
+          });
+          wrap.appendChild(btn);
+          wrap.appendChild(det);
+          group.appendChild(wrap);
+        } else {
+          var row = document.createElement('a');
+          row.className = 'row' + (blocked ? ' row-ineligible' : '');
+          row.href = item.source.url;
+          row.target = '_blank';
+          row.rel = 'noopener';
+          row.dataset.org = item.org;
+          row.setAttribute('aria-label', ariaLabel);
+          row.innerHTML = rowInner;
+          group.appendChild(row);
+        }
+      });
+      panel.appendChild(group);
+    });
+
+    if (g.id === 'map') {
+      buildMapPanel(panel);
+    }
+
+    if (g.trailing) {
+      var extra = document.createElement('div');
+      extra.innerHTML = g.trailing;
+      panel.appendChild(extra);
+    }
+
+    root.appendChild(panel);
+  });
+
+  function activateTab(id) {
+    GROUPS.forEach(function (g) {
+      document.getElementById(g.id).hidden = (g.id !== id);
+    });
+    Array.prototype.forEach.call(tabsRow.querySelectorAll('.tab'), function (btn) {
+      var active = btn.dataset.target === id;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      btn.tabIndex = active ? 0 : -1;
+    });
+  }
+  tabsRow.addEventListener('click', function (e) {
+    var btn = e.target.closest('.tab');
+    if (btn) activateTab(btn.dataset.target);
+  });
+  tabsRow.addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'ArrowLeft', 'Home', 'End'].indexOf(e.key) === -1) return;
+    var buttons = Array.prototype.slice.call(tabsRow.querySelectorAll('.tab'));
+    var idx = buttons.indexOf(document.activeElement);
+    if (idx === -1) return;
+    var next = null;
+    if (e.key === 'ArrowRight') next = buttons[(idx + 1) % buttons.length];
+    else if (e.key === 'ArrowLeft') next = buttons[(idx - 1 + buttons.length) % buttons.length];
+    else if (e.key === 'Home') next = buttons[0];
+    else if (e.key === 'End') next = buttons[buttons.length - 1];
+    if (next) { e.preventDefault(); next.focus(); activateTab(next.dataset.target); }
+  });
+  activateTab('available');
+})();
 </script>
-</body>
-</html>
+
+</body></html>
