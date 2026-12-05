@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>北陸三県の試験チェッカー</title>
+  <style>
+    :root{color-scheme:light dark;--bg:#f3f6f7;--surface:#fff;--text:#163039;--sub:#3c5961;--line:#c8d9dd;--accent:#11645d;--highlight:#e3f4ef}
+    @media(prefers-color-scheme:dark){:root{--bg:#111e23;--surface:#182a31;--text:#f0f8f7;--sub:#b5cdd0;--line:#49626a;--accent:#90e2cc;--highlight:#203d3e}}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 system-ui,sans-serif}
+    main{max-width:68rem;margin:auto;padding:2rem clamp(1rem,4vw,3rem)}
+    h1{margin:0;font-size:clamp(1.65rem,5vw,2.45rem);line-height:1.3}
+    p{margin:.5rem 0 1rem;color:var(--sub)}
+    .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:1.25rem 0}
+    button{font:inherit;padding:.42rem .9rem;min-height:44px;border:1px solid var(--line);border-radius:.45rem;background:var(--surface);color:var(--text);cursor:pointer}
+    button[aria-pressed="true"]{border-color:var(--accent);background:var(--highlight);color:var(--accent);font-weight:700}
+    label{margin-left:auto;display:flex;align-items:center;gap:.45rem;min-height:44px}
+    section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));gap:.9rem}
+    article{background:var(--surface);border:1px solid var(--line);border-radius:.6rem;padding:1rem}
+    article header{display:flex;gap:1rem;justify-content:space-between;color:var(--sub);font-size:.9rem}
+    h2{font-size:1.1rem;margin:.4rem 0 .65rem}
+    dl{margin:0 0 .5rem}
+    dl div{display:grid;grid-template-columns:5rem 1fr;gap:.5rem;padding:.15rem 0}
+    dt{color:var(--sub);font-size:.9rem}
+    dd{margin:0}
+    a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:650;text-underline-offset:.2em}
+    [hidden]{display:none!important}
+    @media(max-width:35rem){label{margin-left:0}}
+  </style>
+</head>
+<body>
+<main>
+  <h1>北陸三県の試験チェッカー</h1>
+  <p>福井・石川・富山の募集、申込締切、試験日<br>公式情報の確認日　2026年12月5日</p>
+  <div class="toolbar" id="filters" hidden>
+    <button type="button" data-filter="" aria-pressed="true">すべて</button>
+    <button type="button" data-filter="福井" aria-pressed="false">福井</button>
+    <button type="button" data-filter="石川" aria-pressed="false">石川</button>
+    <button type="button" data-filter="富山" aria-pressed="false">富山</button>
+    <label><input type="checkbox" id="closed">受付終了も表示</label>
+  </div>
+  <p id="count" aria-live="polite"></p>
+  <section aria-label="募集一覧">
+<article data-area="福井" data-deadline="2026-12-07" data-time="17:15"><header><span class="area">福井県</span><span class="status"></span></header><h2>福井県・事務補助（会計年度任用）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-07">2026年12月7日 17:15</time></dd></div><div><dt>試験日</dt><dd>2026年12月9日</dd></div></dl><a href="https://www.pref.fukui.lg.jp/doc/jinji/danseiikukyu/1201.html">公式募集要項</a></article>
+<article data-area="福井" data-deadline="2026-12-09" data-time="17:15"><header><span class="area">福井県</span><span class="status"></span></header><h2>福井県立病院・経営企画事務（会計年度任用）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-09">2026年12月9日 17:15</time></dd></div><div><dt>試験日</dt><dd>受付終了後に通知</dd></div></dl><a href="https://fph.pref.fukui.lg.jp/job-description/files/430c32f23467dfe4cb082bcce6c9eaed.pdf">公式募集要項</a></article>
+<article data-area="福井" data-deadline="2026-12-11" data-time="17:00"><header><span class="area">福井県</span><span class="status"></span></header><h2>福井市・ボランティアコーディネーター（会計年度任用）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-11">2026年12月11日 17:00</time></dd></div><div><dt>試験日</dt><dd>別途通知</dd></div></dl><a href="https://www.city.fukui.lg.jp/kurasi/mati/activity/p024346.html">公式募集要項</a></article>
+<article data-area="福井" data-deadline="2026-12-11" data-time="17:15"><header><span class="area">福井県</span><span class="status"></span></header><h2>福井県立病院・医師事務作業補助（会計年度任用）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-11">2026年12月11日 17:15</time></dd></div><div><dt>試験日</dt><dd>別途通知</dd></div></dl><a href="https://fph.pref.fukui.lg.jp/job-description/files/ffe1f54eea2c80848d754a19cb881fbc.pdf">公式募集要項</a></article>
+<article data-area="石川" data-deadline="2026-12-11" data-time="23:59"><header><span class="area">石川県</span><span class="status"></span></header><h2>輪島市・事務職B（正規）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-11">2026年12月11日</time></dd></div><div><dt>試験日</dt><dd>12/26（市役所）または12/23〜2027/1/15（テストセンター）</dd></div></dl><a href="https://www.city.wajima.ishikawa.jp/article/2026100100035/">公式募集要項</a></article>
+<article data-area="富山" data-deadline="2026-12-14" data-time="23:59"><header><span class="area">富山県</span><span class="status"></span></header><h2>上市町・建設課事務補助（会計年度任用）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-14">2026年12月14日</time></dd></div><div><dt>試験日</dt><dd>案内に記載なし</dd></div></dl><a href="https://www.town.kamiichi.toyama.jp/page/19895.html">公式募集要項</a></article>
+<article data-area="福井" data-deadline="2026-12-15" data-time="17:15"><header><span class="area">福井県</span><span class="status"></span></header><h2>美浜町・一般事務（正規）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-15">2026年12月15日 17:15</time></dd></div><div><dt>試験日</dt><dd>2026年12月26日</dd></div></dl><a href="https://www.town.fukui-mihama.lg.jp/soshiki/2/14427.html">公式募集要項</a></article>
+<article data-area="石川" data-deadline="2026-12-18" data-time="17:00"><header><span class="area">石川県</span><span class="status"></span></header><h2>能登町・行政事務B（正規）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-18">2026年12月18日 17:00</time></dd></div><div><dt>試験日</dt><dd>2027年1月16日</dd></div></dl><a href="https://www.town.noto.lg.jp/kakuka/1011/gyomu/16/2/5563.html">公式募集要項</a></article>
+<article data-area="富山" data-deadline="2026-12-18" data-time="17:15"><header><span class="area">富山県</span><span class="status"></span></header><h2>高岡市・技能労務職（正規）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-18">2026年12月18日 17:15</time></dd></div><div><dt>試験日</dt><dd>2027年1月10日</dd></div></dl><a href="https://www.city.takaoka.toyama.jp/soshiki/jinjika/2/3/1/2186.html">公式募集要項</a></article>
+<article data-area="富山" data-deadline="2026-12-21" data-time="23:59"><header><span class="area">富山県</span><span class="status"></span></header><h2>富山県・行政事務（臨時任用・産育休等代替）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-21">2026年12月21日</time></dd></div><div><dt>試験日</dt><dd>2027年1月6日</dd></div></dl><a href="https://www.pref.toyama.jp/1104/kensei/shokuin/saiyou/r06nendo/r7gyoseijimusanikudai.html">公式募集要項</a></article>
+<article data-area="富山" data-deadline="2026-12-22" data-time="23:59"><header><span class="area">富山県</span><span class="status"></span></header><h2>立山町・確定申告事務補助（会計年度任用）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-22">2026年12月22日</time></dd></div><div><dt>試験日</dt><dd>2027年1月上旬</dd></div></dl><a href="https://www.town.tateyama.toyama.jp/soshikikarasagasu/somuka/jinjigakari/2/1/12398.html">公式募集要項</a></article>
+<article data-area="石川" data-deadline="2026-12-24" data-time="17:15"><header><span class="area">石川県</span><span class="status"></span></header><h2>奥能登広域圏事務組合・消防吏員（正規）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2026-12-24">2026年12月24日 17:15</time></dd></div><div><dt>試験日</dt><dd>2027年1月16日</dd></div></dl><a href="https://www.okntkoik.jp/pdf/annai.pdf">公式募集要項</a></article>
+<article data-area="石川" data-deadline="2027-01-04" data-time="23:59"><header><span class="area">石川県</span><span class="status"></span></header><h2>かほく市・一般事務職A（正規）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2027-01-04">2027年1月4日 23:59</time></dd></div><div><dt>試験日</dt><dd>2027年1月17日</dd></div></dl><a href="https://www.city.kahoku.lg.jp/006/625/d012001.html">公式募集要項</a></article>
+<article data-area="石川" data-deadline="2027-01-04" data-time="23:59"><header><span class="area">石川県</span><span class="status"></span></header><h2>かほく市・消防職（正規）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2027-01-04">2027年1月4日 23:59</time></dd></div><div><dt>試験日</dt><dd>2027年1月17日</dd></div></dl><a href="https://www.city.kahoku.lg.jp/006/625/d012001.html">公式募集要項</a></article>
+<article data-area="富山" data-deadline="2027-01-05" data-time="23:59"><header><span class="area">富山県</span><span class="status"></span></header><h2>氷見市・土木 中級（正規）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2027-01-05">2027年1月5日</time></dd></div><div><dt>試験日</dt><dd>2027年1月24日</dd></div></dl><a href="https://www.city.himi.toyama.jp/gyosei/shisei/jinji/shokuinsaiyo/1/9623.html">公式募集要項</a></article>
+<article data-area="福井" data-deadline="2027-01-06" data-time="17:15"><header><span class="area">福井県</span><span class="status"></span></header><h2>若狭町・一般事務（正規）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2027-01-06">2027年1月6日 17:15</time></dd></div><div><dt>試験日</dt><dd>2027年1月16日</dd></div></dl><a href="https://www.town.fukui-wakasa.lg.jp/soshiki/somu/gyomuannai/9/1/2192.html">公式募集要項</a></article>
+<article data-area="富山" data-deadline="2027-01-25" data-time="23:59" data-opens="2026-12-22"><header><span class="area">富山県</span><span class="status"><span>受付開始 2026年12月22日</span></span></header><h2>富山県・行政事務（臨時任用・産育休等代替、次回）</h2><dl><div><dt>申込締切</dt><dd><time datetime="2027-01-25">2027年1月25日</time></dd></div><div><dt>試験日</dt><dd>2027年2月5日</dd></div></dl><a href="https://www.pref.toyama.jp/documents/47105/bosyuyoko.pdf">公式募集要項</a></article>
+  </section>
+</main>
+<script>
+  const filters = document.getElementById('filters');
+  const history = document.getElementById('closed');
+  const cards = Array.from(document.querySelectorAll('article'));
+  const japan = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  });
+  let area = '';
+  function update() {
+    const [today, now] = japan.format(new Date()).split(' ');
+    let count = 0;
+    for (const card of cards) {
+      const {deadline, time, opens} = card.dataset;
+      const ended = deadline < today || (deadline === today && time < now);
+      const upcoming = opens && opens > today;
+      card.hidden = (area && area !== card.dataset.area) || (ended && !history.checked);
+      const message = ended ? '受付終了' : (upcoming ? '受付開始 ' + opens.replaceAll('-', '/') : '受付中');
+      card.querySelector('.status').textContent = message;
+      if (!card.hidden) count++;
+    }
+    document.getElementById('count').textContent = count ? count + '件' : '該当する募集はありません';
+  }
+  filters.addEventListener('click', event => {
+    const button = event.target.closest('button[data-filter]');
+    if (!button) return;
+    area = button.dataset.filter;
+    for (const item of filters.querySelectorAll('button')) {
+      item.setAttribute('aria-pressed', String(item === button));
+    }
+    update();
+  });
+  history.addEventListener('change', update);
+  filters.hidden = false;
+  update();
+  setInterval(update, 60000);
+</script>
+</body>
+</html>
